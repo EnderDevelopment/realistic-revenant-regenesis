@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "enderdev:realistic_skeleton",
+      "materials": {
+        "default": "skeleton"
+      },
+      "textures": {
+        "default": "textures/entity/realistic_skeleton"
+      },
+      "geometry": {
+        "default": "geometry.enderdev.realistic_skeleton"
+      },
+      "animations": {
+        "walk": "animation.skeleton.move",
+        "look_at_target": "animation.humanoid.look_at_target.default",
+        "attack": "animation.skeleton.attack"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          {"look_at_target": "!query.is_moving"},
+          {"attack": "query.is_delayed_attacking"}
+        ]
+      },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": {
+        "base_color": "#d9d4c7",
+        "overlay_color": "#4a4a48"
+      }
+    }
+  }
+}
